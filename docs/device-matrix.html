@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>律学表 · 多设备验证</title>
+  <style>
+    :root {
+      --ink: #14261e; --ink2: #1d3529; --paper: #f6f1e5; --paper2: #fffdf7;
+      --lime: #d9f36a; --orange: #f26b44; --muted: #758074;
+      --sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --num: "Bahnschrift", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 2000px; height: 1220px; overflow: hidden; }
+    body {
+      font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse at 82% 6%, rgba(217,243,106,.35) 0%, rgba(217,243,106,0) 34%),
+        radial-gradient(ellipse at 8% 92%, rgba(242,107,68,.12) 0%, rgba(242,107,68,0) 32%),
+        linear-gradient(150deg, #fffdf7 0%, #f6f1e5 52%, #eee5d5 100%);
+    }
+    .page { position: relative; width: 2000px; height: 1220px; padding: 48px 100px 0; }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+    .logo { width: 46px; height: 46px; border-radius: 15px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+    .logo svg { width: 32px; height: 32px; }
+    .top-meta { display: flex; gap: 12px; color: var(--muted); font-size: 13px; align-items: center; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(20,38,30,.22); font-family: var(--num); font-size: 12px; font-weight: 700; color: var(--ink2); }
+    header { margin-top: 28px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .eyebrow { color: #4c6238; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+    h1 { margin-top: 9px; font-size: 58px; line-height: 1.1; font-weight: 900; letter-spacing: -.05em; }
+    h1 mark { padding: 0 12px; background: var(--lime); border-radius: 3px; }
+    header p { margin-top: 9px; font-size: 18px; color: var(--muted); }
+    .stamp { text-align: right; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .stamp b { color: var(--ink); font-family: var(--num); font-size: 28px; display: block; letter-spacing: -.02em; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 24px; }
+    .card {
+      border-radius: 28px; border: 1px solid rgba(20,38,30,.13); background: rgba(255,253,247,.74);
+      box-shadow: 0 26px 50px -32px rgba(20,38,30,.35); padding: 22px 28px 20px; min-height: 835px;
+      display: flex; flex-direction: column;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 66px; }
+    .os { display: inline-block; color: #4a5f38; font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: .06em; margin-bottom: 4px; }
+    .name { font-size: 22px; font-weight: 850; letter-spacing: -.03em; }
+    .specs { margin-top: 5px; color: var(--muted); font-size: 11.5px; }
+    .pass { color: #2c4b32; background: var(--lime); border-radius: 999px; padding: 6px 11px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .shot-wrap { height: 600px; display: flex; align-items: flex-end; justify-content: center; margin-top: 2px; }
+    .shot {
+      max-height: 600px; max-width: 100%; width: auto; height: auto; display: block;
+      border-radius: 22px; border: 1px solid rgba(20,38,30,.22);
+      box-shadow: 0 25px 36px -22px rgba(20,38,30,.55);
+    }
+    .checks { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .check { border: 1px solid rgba(20,38,30,.17); border-radius: 9px; padding: 6px 9px; font-size: 11px; color: var(--ink2); background: rgba(246,241,229,.75); }
+    .note { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    footer {
+      position: absolute; left: 100px; right: 100px; bottom: 30px; height: 40px; padding-top: 14px;
+      border-top: 1px solid rgba(20,38,30,.17); display: flex; justify-content: space-between;
+      color: var(--muted); font-size: 12px;
+    }
+    footer b { color: var(--ink); }
+    footer .right { color: #4c6238; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div class="brand">
+        <span class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 5.8c-3.9 0-6.5 2.8-6.5 6.7 0 2.8-.9 4.6-2.4 6.1-.4.4-.1 1.3.6 1.3h16.6c.7 0 1-.9.6-1.3-1.5-1.5-2.4-3.3-2.4-6.1 0-3.9-2.6-6.7-6.5-6.7Z" fill="#d9f36a"/>
+            <path d="M13 22.6c.5 1.7 1.7 2.7 3 2.7s2.5-1 3-2.7" fill="none" stroke="#d9f36a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25" cy="7" r="2.8" fill="#f26b44"/>
+          </svg>
+        </span>
+        律学表
+      </div>
+      <div class="top-meta">
+        <span class="chip">3 DEVICES · 3 VIRTUAL MACHINES</span>
+        <span>Android 11 / Android 14 / LDPlayer 14</span>
+      </div>
+    </div>
+
+    <header>
+      <div>
+        <div class="eyebrow">多设备实测 · 同一份 0.2.0 APK</div>
+        <h1>三台不同的虚拟机，<mark>都按表走</mark>。</h1>
+        <p>不同 Android 版本、不同屏幕尺寸与密度：安装、教程、主题、横幅、后台守护与真实闹钟。</p>
+      </div>
+      <div class="stamp"><b>23 / 23</b>单元测试通过 · 3 台虚拟设备验证</div>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="os">ANDROID 11 · API 30</span>
+            <div class="name">Pixel 2 AVD</div>
+            <div class="specs">官方 Android Emulator · 1080×1920 · 420dpi</div>
+          </div>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="shot-wrap"><img class="shot" src="./device-api30.png" alt="Android 11 Pixel 2 AVD 首页"></div>
+        <div class="checks">
+          <span class="check">清数据全新安装</span><span class="check">四步教程</span><span class="check">测试大横幅</span><span class="check">双主题切换</span><span class="check">后台守护前台服务</span>
+        </div>
+        <div class="note">API 30 没有运行时通知权限和 SCHEDULE_EXACT_ALARM；通知默认允许，核心提醒照常触发。</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="os">ANDROID 14 · API 34</span>
+            <div class="name">Pixel 6 AVD</div>
+            <div class="specs">官方 Android Emulator · 1080×2400 · 420dpi</div>
+          </div>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="shot-wrap"><img class="shot" src="./device-api34.png" alt="Android 14 Pixel 6 AVD 首页"></div>
+        <div class="checks">
+          <span class="check">POST_NOTIFICATIONS 弹窗</span><span class="check">精确闹钟系统页</span><span class="check">粘贴导入</span><span class="check">真实开始 / 结束</span><span class="check">双主题</span>
+        </div>
+        <div class="note">真实开始 21:42:00.018、结束 21:43:00.014；通知 importance=4；MediaPlayer USAGE_ALARM 播放。</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="os">ANDROID 14 · 2509FPN0BC</span>
+            <div class="name">LDPlayer 14</div>
+            <div class="specs">LDPlayer 虚拟机 · 720×1280 竖屏 · 240dpi</div>
+          </div>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="shot-wrap"><img class="shot" src="./device-ldplayer14.png" alt="LDPlayer 14 纸墨荧光首页"></div>
+        <div class="checks">
+          <span class="check">旧版覆盖升级</span><span class="check">粘贴整理 8 条</span><span class="check">后台守护开关</span><span class="check">铃声播放</span><span class="check">真实开始 / 结束</span>
+        </div>
+        <div class="note">旧版 20 点提醒升级为 28 点；渠道 study_reminders_v2 的 HIGH、自定义铃声与 USAGE_ALARM 均经 dumpsys 确认。</div>
+      </div>
+    </div>
+
+    <footer>
+      <div><b>律学表 · 0.2.0-demo</b> · 包名 com.example.studyreminder · 截图来自真实运行中的 APK</div>
+      <div class="right">不是渲染稿：ADB screencap + dumpsys notification / alarm / audio / activity</div>
+    </footer>
+  </div>
+</body>
+</html>

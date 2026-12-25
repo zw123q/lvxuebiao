@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>律学表 · 0.2.0 Demo</title>
+  <style>
+    :root {
+      --ink: #14261e;
+      --ink-2: #1d3529;
+      --paper: #f6f1e5;
+      --paper-2: #fffdf7;
+      --lime: #d9f36a;
+      --orange: #f26b44;
+      --muted: #9eac9f;
+      --sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --num: "Bahnschrift", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 2160px; height: 1320px; overflow: hidden; background: #0d1b15; }
+    body {
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse at 78% 5%, rgba(217, 243, 106, .15) 0%, rgba(217, 243, 106, 0) 34%),
+        radial-gradient(ellipse at 6% 92%, rgba(242, 107, 68, .12) 0%, rgba(242, 107, 68, 0) 32%),
+        linear-gradient(145deg, #0a1711 0%, #14261e 52%, #0c1d16 100%);
+    }
+    .board { position: relative; width: 2160px; height: 1320px; padding: 46px 86px 0; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 15px; background: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px -14px rgba(217, 243, 106, .65);
+    }
+    .logo svg { width: 34px; height: 34px; }
+    .brand-title { font-size: 22px; font-weight: 900; letter-spacing: -.02em; color: var(--paper-2); }
+    .brand-sub { margin-top: 3px; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: var(--muted); }
+    .top-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 243, 106, .34); color: var(--lime);
+      font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: .05em;
+      background: rgba(217, 243, 106, .07);
+    }
+    .pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 22px; }
+    .eyebrow { color: var(--lime); font-size: 15px; font-weight: 800; letter-spacing: .13em; }
+    h1 { margin-top: 9px; font-size: 62px; line-height: 1.1; font-weight: 900; letter-spacing: -.05em; color: var(--paper-2); }
+    h1 mark { padding: 0 12px; margin: 0 5px; background: var(--lime); color: var(--ink); border-radius: 3px; }
+    .hero p { margin-top: 8px; color: #afbdae; font-size: 19px; font-weight: 500; }
+    .specs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 870px; padding-bottom: 6px; }
+    .spec {
+      padding: 10px 14px; border-radius: 13px; border: 1px solid rgba(246, 241, 229, .16);
+      background: rgba(246, 241, 229, .055); color: #e6ecdf; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .spec b { color: var(--lime); margin-right: 7px; font-family: var(--num); font-weight: 700; }
+    .spec.dim { color: #a7b4a8; font-weight: 500; }
+
+    .screens { display: flex; justify-content: center; gap: 38px; margin-top: 22px; }
+    .column { width: 386px; flex: none; }
+    .col-head { display: flex; align-items: flex-start; gap: 12px; height: 62px; }
+    .idx {
+      width: 31px; height: 31px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--lime); font-family: var(--num); font-size: 11px; font-weight: 700;
+      background: rgba(217, 243, 106, .08); border: 1px solid rgba(217, 243, 106, .32);
+    }
+    .col-head b { display: block; color: var(--paper-2); font-size: 18px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+    .col-head span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+    .shot {
+      display: block; width: 386px; height: 858px; border-radius: 26px; object-fit: cover; object-position: top center;
+      border: 1px solid rgba(217, 243, 106, .3);
+      box-shadow: 0 38px 70px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(246, 241, 229, .07);
+      background: var(--paper);
+    }
+    .footer {
+      position: absolute; left: 86px; right: 86px; bottom: 33px; height: 45px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(246, 241, 229, .16); padding-top: 14px; color: #9caa9d; font-size: 12.5px;
+    }
+    .footer b { color: #ecf2e5; font-weight: 750; }
+    .footer .tags { display: flex; align-items: center; gap: 10px; color: #a4b1a4; }
+    .footer .tags i { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); }
+    .footer .tags .green { color: var(--lime); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="topbar">
+      <div class="brand">
+        <span class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 5.8c-3.9 0-6.5 2.8-6.5 6.7 0 2.8-.9 4.6-2.4 6.1-.4.4-.1 1.3.6 1.3h16.6c.7 0 1-.9.6-1.3-1.5-1.5-2.4-3.3-2.4-6.1 0-3.9-2.6-6.7-6.5-6.7Z" fill="#14261e"/>
+            <path d="M13 22.6c.5 1.7 1.7 2.7 3 2.7s2.5-1 3-2.7" fill="none" stroke="#14261e" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25" cy="7" r="2.8" fill="#f26b44"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">律学表</div>
+          <div class="brand-sub">STUDY REMINDER · 0.2.0 DEMO</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span>ANDROID 11 · ANDROID 14 · LDPLAYER 14</span>
+        <span class="pill"><i></i>三台虚拟设备实测</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">粘贴即整理 · 三次提醒 · 双主题 · 后台守护</div>
+        <h1>把学习表，<mark>自动排好</mark>。</h1>
+        <p>提前 5 分钟、开始、结束，都弹大横幅并响铃。Kotlin + XML 原生 Android。</p>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>01</b>粘贴文本 → 自动整理</div>
+        <div class="spec"><b>02</b>首页抬头随计划生成</div>
+        <div class="spec"><b>03</b>自主合成三音铃声</div>
+        <div class="spec"><b>04</b>后台守护 FGS</div>
+        <div class="spec"><b>05</b>23 个单元测试通过</div>
+      </div>
+    </section>
+
+    <div class="screens">
+      <div class="column">
+        <div class="col-head">
+          <span class="idx">01</span>
+          <div><b>首页 · 抬头自动生成</b><span>导入后显示“广东专升本计算机备考计划”</span></div>
+        </div>
+        <img class="shot" src="../screenshots/final-05-home-dynamic-title.png" alt="导入后首页，计划抬头自动生成">
+      </div>
+      <div class="column">
+        <div class="col-head">
+          <span class="idx">02</span>
+          <div><b>粘贴学习表 · 自动整理</b><span>8 条安排 / 18 个提醒点，实时预览后再导入</span></div>
+        </div>
+        <img class="shot" src="../screenshots/final-04-import-paste-parsed.png" alt="粘贴文本自动整理预览">
+      </div>
+      <div class="column">
+        <div class="col-head">
+          <span class="idx">03</span>
+          <div><b>纸墨荧光 · 第二主题</b><span>暖纸、墨绿、荧光笔高亮与荧光开关</span></div>
+        </div>
+        <img class="shot" src="../screenshots/final-08-home-paper.png" alt="纸墨荧光主题首页">
+      </div>
+      <div class="column">
+        <div class="col-head">
+          <span class="idx">04</span>
+          <div><b>设置中心 · 后台守护</b><span>主题 / 权限 / 试听铃声 / 新手教程都在这里</span></div>
+        </div>
+        <img class="shot" src="../screenshots/final-07-hub-paper.png" alt="纸墨荧光主题设置中心">
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><b>律学表</b> · 包名 com.example.studyreminder · 真机状态命令验证 · 真实开始/结束闹钟见截图 13 / 14</div>
+      <div class="tags">
+        <span class="green">AlarmManager</span><i></i><span>Foreground Service</span><i></i><span>PlanTextParser</span><i></i><span>ThemeManager</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

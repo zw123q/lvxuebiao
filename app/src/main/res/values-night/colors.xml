@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- True dark counterpart of the glass theme, used when "跟随系统" sees dark. -->
+<resources>
+    <color name="bg">#0B0F1A</color>
+    <color name="bg_hi">#151A29</color>
+    <color name="surface">#151A29</color>
+
+    <color name="ink">#F1F4FF</color>
+    <color name="ink_2">#D4DAF4</color>
+    <color name="muted">#98A1C4</color>
+    <color name="muted_2">#6F7899</color>
+
+    <color name="iris">#8A97FF</color>
+    <color name="iris_deep">#BCC5FF</color>
+    <color name="iris_soft">#2A3260</color>
+    <color name="iris_pale">#1F2748</color>
+
+    <color name="alert">#FF9A8A</color>
+    <color name="alert_soft">#452B2E</color>
+    <color name="lavender_text">#C8D0FF</color>
+    <color name="nav_inactive">#7F88AC</color>
+    <color name="line_divider">#24FFFFFF</color>
+    <color name="line_soft">#16FFFFFF</color>
+    <color name="ripple">#338A97FF</color>
+    <color name="success">#78C79B</color>
+
+    <color name="ring_track">#27304B</color>
+    <color name="day_on_text">#D9DEFF</color>
+    <color name="nav_active_icon">#BCC5FF</color>
+
+    <color name="switch_on_start">#8C99FF</color>
+    <color name="switch_on_end">#5C68E8</color>
+    <color name="switch_off_start">#2B3249</color>
+    <color name="switch_off_end">#20263A</color>
+    <color name="switch_thumb_off_start">#E7EBFF</color>
+    <color name="switch_thumb_off_end">#C9CFF1</color>
+    <color name="switch_thumb_on_start">#FFFFFF</color>
+    <color name="switch_thumb_on_end">#E5E9FF</color>
+
+    <color name="task_time_done">#7D86A4</color>
+    <color name="task_next_sub">#B7C0FF</color>
+    <color name="task_done_title">#7F89A6</color>
+    <color name="task_done_sub">#5F6885</color>
+    <color name="task_disabled_text">#606A88</color>
+    <color name="on_iris_icon">#FFFFFF</color>
+    <color name="on_btn_arrow">#FFFFFF</color>
+    <color name="icon_primary">#F1F4FF</color>
+    <color name="icon_accent">#9AA8FF</color>
+    <color name="icon_muted">#8790B3</color>
+    <color name="app_mark_start">#7C87FF</color>
+    <color name="app_mark_end">#4C58D6</color>
+    <color name="highlighter">#00000000</color>
+</resources>

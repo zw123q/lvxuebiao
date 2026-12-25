@@ -1,0 +1,14 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+/.kotlin
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build
+
+# Local release signing material — back these up separately, never publish.
+/release/lawstudy-release.jks
+/release/keystore.properties
