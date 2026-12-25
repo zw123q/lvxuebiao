@@ -3,6 +3,9 @@
 把学习计划粘贴进来，自动排成一张会响、会记住进度的学习表。  
 Kotlin + XML 原生 Android；**本地离线、无账号、免费无广告**，数据只保存在本机。
 
+GitHub：[zw123q/lvxuebiao](https://github.com/zw123q/lvxuebiao) · 
+[Releases 发布页](https://github.com/zw123q/lvxuebiao/releases/latest)
+
 ![律学表 1.0.0 首页](screenshots/1.0.0/01-home-release.png)
 
 ## 直接安装
