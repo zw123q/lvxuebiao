@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="visuals.css">
+<style>
+  html, body { background: var(--paper); }
+  .features {
+    width: 1600px; height: 1120px; padding: 68px 82px 46px; color: var(--ink);
+    background:
+      radial-gradient(500px 380px at 93% 0%, rgba(217,243,106,.78), transparent 70%),
+      linear-gradient(180deg, #F6F1E5 0%, #F3EDDF 100%);
+  }
+  .dots {
+    position: absolute; width: 420px; height: 200px; right: 78px; top: 42px;
+    background-image: radial-gradient(rgba(20,38,30,.22) 1.2px, transparent 1.2px);
+    background-size: 18px 18px; opacity: .5;
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 60%);
+  }
+  .head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; }
+  .head .eyebrow { color: #52665A; padding-bottom: 13px; }
+  .head h1 {
+    margin: 0; font-family: var(--serif); font-weight: 800; font-size: 88px; line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+  .underline { background: linear-gradient(transparent 65%, var(--lime) 65%, var(--lime) 94%, transparent 94%); }
+  .head .aside { width: 435px; padding-bottom: 15px; }
+  .head .aside p { margin: 0; font-family: var(--sans); font-size: 22px; line-height: 1.68; color: #526158; }
+  .head .aside .line { width: 58px; height: 5px; border-radius: 99px; background: var(--ink); margin-bottom: 19px; }
+  .grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px 25px; margin-top: 37px; }
+  .card {
+    height: 316px; padding: 25px 30px 25px; border-radius: 26px;
+    border: 1.5px solid rgba(20,38,30,.14); background: rgba(251,248,239,.87);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .card .topline { display: flex; justify-content: space-between; align-items: center; }
+  .card .num { font-family: var(--mono); font-size: 23px; letter-spacing: .06em; color: #738477; }
+  .card .tag {
+    font-family: var(--sans); font-size: 15px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(20,38,30,.075); color: #43564A; white-space: nowrap;
+  }
+  .card h2 { margin: 30px 0 15px; font-family: var(--serif); font-size: 35px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+  .card p { margin: 0; font-family: var(--sans); font-size: 19px; line-height: 1.68; color: #4E5E54; }
+  .card .foot { margin-top: auto; font-family: var(--mono); font-size: 15px; letter-spacing: .05em; color: #697B6E; }
+  .card.dark { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .card.dark .num { color: #96AC9C; }
+  .card.dark .tag { background: rgba(217,243,106,.17); color: var(--lime); }
+  .card.dark p { color: rgba(246,241,229,.76); }
+  .card.dark .foot { color: rgba(246,241,229,.52); }
+  .card.lime { background: var(--lime); border-color: rgba(20,38,30,.18); }
+  .card.lime .tag { background: rgba(20,38,30,.1); }
+  .card.lime p { color: #263B30; }
+  .card.lime .foot { color: #4D614F; }
+  .bottom { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+  .bottom .wordmark { display: flex; align-items: center; gap: 11px; font-family: var(--serif); font-weight: 700; font-size: 22px; }
+  .bottom .symbol { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--lime); font-size: 19px; }
+  .bottom .small { font-family: var(--mono); font-size: 15px; color: #697B6E; letter-spacing: .07em; }
+</style>
+</head>
+<body>
+<div class="canvas features">
+  <div class="dots"></div>
+  <div class="head">
+    <div>
+      <div class="eyebrow">WHAT'S NEW / 1.0.0</div>
+      <h1>不是更花哨，<br>是<span class="underline">更不会漏</span>。</h1>
+    </div>
+    <div class="aside">
+      <div class="line"></div>
+      <p>六个新能力，围绕同一件事：<br>让写下的学习计划，真的发生。</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card dark">
+      <div class="topline"><span class="num">01</span><span class="tag">品牌自动配置</span></div>
+      <h2>先替你，把手机调对</h2>
+      <p>认出小米 / 华为 / 荣耀 / OPPO / vivo / 三星，自动开启全屏强提醒、后台守护与高优先级渠道。</p>
+      <div class="foot">6 类品牌 · 6 项系统权限自检</div>
+    </article>
+    <article class="card">
+      <div class="topline"><span class="num">02</span><span class="tag">提醒可靠性中心</span></div>
+      <h2>每一次提醒，有迹可循</h2>
+      <p>通知、横幅、精确闹钟是否就绪，一屏看清。最近 80 条提醒记录：已显示、已完成、稍后、跳过。</p>
+      <div class="foot">80 条本地日志 · 0 字节上传</div>
+    </article>
+    <article class="card">
+      <div class="topline"><span class="num">03</span><span class="tag">多计划 + 备份</span></div>
+      <h2>任务与计划，都在手里</h2>
+      <p>新建、改名、复制、删除；把当前计划另存多份；一份 JSON 完整带走计划、完成记录和偏好。</p>
+      <div class="foot">本地 JSON · 导得走，也回得来</div>
+    </article>
+    <article class="card lime">
+      <div class="topline"><span class="num">04</span><span class="tag">TXT / CSV / XLSX</span></div>
+      <h2>乱格式，也能排整齐</h2>
+      <p>粘贴文本、CSV 或 Excel 都能读；预览里逐条编辑、移除、撤销，错行直接标出是第几行。</p>
+      <div class="foot">可编辑 · 可撤销 · 带行号报错</div>
+    </article>
+    <article class="card">
+      <div class="topline"><span class="num">05</span><span class="tag">学习统计</span></div>
+      <h2>坚持，终于看得见</h2>
+      <p>连续打卡、今日和本周完成率、七天柱状图。只认你手动点下的完成，不靠时间推断。</p>
+      <div class="foot">按日期存完成 · 按周汇总</div>
+    </article>
+    <article class="card">
+      <div class="topline"><span class="num">06</span><span class="tag">桌面小组件</span></div>
+      <h2>把下一项，留在桌面</h2>
+      <p>下一项任务 + 实时倒计时；当天的任务可以在组件里一键完成，不必先打开 App。</p>
+      <div class="foot">4×2 · 一键完成 · 与首页同步</div>
+    </article>
+  </div>
+
+  <div class="bottom">
+    <div class="wordmark"><span class="symbol">律</span>律学表 · 1.0.0</div>
+    <div class="small">LOCAL ONLY · NO ACCOUNT · NO ADS</div>
+  </div>
+</div>
+</body>
+</html>

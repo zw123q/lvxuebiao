@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="visuals.css">
+<style>
+  html, body { background: var(--forest); }
+  .flow-page {
+    width: 1600px; height: 1000px; color: var(--paper);
+    background:
+      radial-gradient(760px 570px at 81% 42%, rgba(109,121,255,.24), transparent 68%),
+      radial-gradient(560px 380px at 8% 95%, rgba(217,243,106,.13), transparent 70%),
+      #0F2118;
+  }
+  .dotgrid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(246,241,229,.15) 1px, transparent 1px);
+    background-size: 25px 25px;
+    -webkit-mask-image: radial-gradient(630px 480px at 78% 36%, black, transparent 95%);
+    opacity: .42;
+  }
+  .top {
+    position: absolute; top: 54px; left: 82px; right: 82px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .mini-brand { display: flex; align-items: center; gap: 14px; }
+  .mini-symbol { width: 43px; height: 43px; border-radius: 13px; background: var(--lime); color: var(--ink); display: flex; justify-content: center; align-items: center; font-family: var(--serif); font-weight: 800; font-size: 28px; }
+  .mini-brand span { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .top .id { font-family: var(--mono); font-size: 17px; letter-spacing: .13em; color: rgba(246,241,229,.5); }
+  .copy { position: absolute; left: 82px; top: 157px; width: 690px; }
+  .copy .eyebrow { color: var(--lime); font-size: 18px; margin-bottom: 23px; }
+  .copy h1 { font-family: var(--serif); font-weight: 800; font-size: 86px; line-height: 1.18; letter-spacing: -.04em; margin: 0; white-space: nowrap; }
+  .copy h1 em { font-style: normal; color: var(--lime); }
+  .copy p { margin: 27px 0 0; font-family: var(--sans); font-size: 25px; line-height: 1.75; color: rgba(246,241,229,.74); }
+  .triggers { display: flex; align-items: center; gap: 12px; margin-top: 31px; }
+  .trigger { border: 1px solid rgba(246,241,229,.28); border-radius: 999px; padding: 10px 19px 9px; font-family: var(--sans); font-size: 18px; color: rgba(246,241,229,.86); }
+  .trigger b { font-family: var(--mono); color: var(--lime); margin-right: 8px; font-weight: 600; }
+  .notify-area { position: absolute; left: 813px; top: 133px; width: 715px; }
+  .notify-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .notify-label .left { font-family: var(--mono); font-size: 17px; letter-spacing: .13em; color: var(--lime); }
+  .notify-label .right { font-family: var(--mono); font-size: 16px; color: rgba(246,241,229,.45); letter-spacing: .05em; }
+  .notify-halo { position: absolute; width: 680px; height: 680px; border-radius: 50%; left: 26px; top: 10px; border: 1px solid rgba(217,243,106,.15); }
+  .notify-halo.b { width: 550px; height: 550px; left: 90px; top: 74px; border-color: rgba(246,241,229,.08); }
+  .heads-up {
+    position: relative; z-index: 2; border-radius: 31px 31px 31px 31px; background: #F5F2FD; color: #2B243B;
+    padding: 25px 30px 27px; box-shadow: 0 36px 90px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.28) inset;
+  }
+  .hu-top { display: flex; align-items: center; gap: 16px; }
+  .hu-icon { width: 51px; height: 51px; border-radius: 50%; background: #5564F4; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .hu-icon svg { width: 29px; height: 29px; }
+  .hu-title-wrap { flex: 1; min-width: 0; }
+  .hu-title { font-family: var(--sans); font-size: 30px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .hu-title .now { font-size: 23px; font-weight: 400; color: #817992; margin-left: 9px; }
+  .hu-chev { width: 42px; height: 42px; border-radius: 50%; background: #E7E1F2; display: flex; justify-content: center; align-items: center; color: #665A78; font-size: 24px; }
+  .hu-text { margin: 17px 0 0 67px; font-family: var(--sans); font-size: 22px; color: #4B435E; line-height: 1.5; }
+  .hu-actions { display: flex; gap: 15px; margin-top: 22px; padding-left: 67px; }
+  .action { font-family: var(--sans); font-weight: 700; font-size: 23px; color: #4C3C70; background: #E8E0F8; border-radius: 999px; padding: 12px 42px 13px; }
+  .action.second { color: #4C3C70; }
+  .notify-after { display: flex; justify-content: space-between; margin-top: 19px; padding: 0 6px; font-family: var(--mono); font-size: 17px; color: rgba(246,241,229,.48); letter-spacing: .04em; }
+  .notify-after strong { color: var(--lime); font-weight: 500; }
+  .timeline { position: absolute; left: 82px; right: 82px; bottom: 66px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .step { position: relative; padding-top: 24px; }
+  .step:before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(246,241,229,.22); }
+  .step:after { content: ""; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+  .step .num { font-family: var(--mono); font-size: 17px; letter-spacing: .12em; color: var(--lime); }
+  .step h3 { margin: 10px 0 9px; font-family: var(--serif); font-size: 31px; font-weight: 700; letter-spacing: -.02em; }
+  .step p { margin: 0; font-family: var(--sans); font-size: 18px; line-height: 1.65; color: rgba(246,241,229,.63); max-width: 335px; }
+</style>
+</head>
+<body>
+<div class="canvas flow-page">
+  <div class="dotgrid"></div>
+  <div class="top">
+    <div class="mini-brand"><div class="mini-symbol">律</div><span>律学表</span></div>
+    <div class="id">REMINDER FLOW / ANDROID 14</div>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow">ONE REMINDER, A CLOSED LOOP</div>
+    <h1>到点会弹，<br><em>点一下</em>就能完成。</h1>
+    <p>提前 5 分钟、开始、结束，三个关键点<br>都带铃声和大横幅。</p>
+    <div class="triggers">
+      <div class="trigger"><b>−5′</b>提前准备</div>
+      <div class="trigger"><b>00</b>开始学习</div>
+      <div class="trigger"><b>END</b>收尾提醒</div>
+    </div>
+  </div>
+
+  <div class="notify-area">
+    <div class="notify-halo"></div><div class="notify-halo b"></div>
+    <div class="notify-label">
+      <div class="left">REMINDER · 23:33:00.008</div>
+      <div class="right">实际触发 · 通知动作</div>
+    </div>
+    <div class="heads-up">
+      <div class="hu-top">
+        <div class="hu-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18 16V10a6 6 0 0 0-12 0v6l-2 2h16l-2-2Zm-6 6a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Z"/></svg>
+        </div>
+        <div class="hu-title-wrap">
+          <div class="hu-title">英语单词+政治选择题 <span class="now">现在</span></div>
+        </div>
+        <div class="hu-chev">⌄</div>
+      </div>
+      <div class="hu-text">23:36 开始 · 完成标准：单词 50 个 + 政治选择题 30 道</div>
+      <div class="hu-actions">
+        <div class="action">已完成</div>
+        <div class="action second">5 分钟后</div>
+      </div>
+    </div>
+    <div class="notify-after">
+      <span>NOTIFICATION ACTIONS</span>
+      <span><strong>已完成</strong> → 记录今日 &nbsp; / &nbsp; <strong>5 分钟后</strong> → 23:41:43.275 再次触发</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <div class="num">01 / FIRE</div>
+      <h3>到点，弹到眼前</h3>
+      <p>高优先级横幅 + USAGE_ALARM 铃声。提前 5 分、开始、结束各有自己的触发。</p>
+    </div>
+    <div class="step">
+      <div class="num">02 / CHOOSE</div>
+      <h3>在通知上做决定</h3>
+      <p>已完成：记下今天。5 分钟后：排一次性的稍后提醒，只为你再响这一次。</p>
+    </div>
+    <div class="step">
+      <div class="num">03 / REPEAT</div>
+      <h3>说好稍后，就会回来</h3>
+      <p>5 分钟后重新弹出。已完成的任务当天不再打扰，第二天照常重新开始。</p>
+    </div>
+    <div class="step">
+      <div class="num">04 / RECORD</div>
+      <h3>留下能回看的痕迹</h3>
+      <p>完成状态、连续打卡和提醒可靠性日志一起更新。每一次都测得到。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

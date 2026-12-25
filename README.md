@@ -6,7 +6,7 @@ Kotlin + XML 原生 Android；**本地离线、无账号、免费无广告**，�
 GitHub：[zw123q/lvxuebiao](https://github.com/zw123q/lvxuebiao) · 
 [Releases 发布页](https://github.com/zw123q/lvxuebiao/releases/latest)
 
-![律学表 1.0.0 首页](screenshots/1.0.0/01-home-release.png)
+![律学表 1.0.0 主视觉](docs/visuals/01-hero.png)
 
 ## 直接安装
 
@@ -31,6 +31,18 @@ adb install dist\study-reminder-1.0.0-release.apk
 > 从 1.0.0 起，后续用同一正式密钥签名的更新可以覆盖安装。
 > 发布密钥与口令**不随公开仓库发布**，只保存在本机交付目录的 `release/`；请离线备份，
 > 丢失后将无法给 1.0.0 用户做同签名升级。签名说明见 [`release/README.md`](release/README.md)。
+
+## 视觉一览
+
+![不是更花哨，是更不会漏 —— 1.0.0 能力地图](docs/visuals/02-feature-map.png)
+
+![到点会弹，点一下就能完成 —— 提醒闭环](docs/visuals/03-reminder-flow.png)
+
+![六个画面 · 1.0.0](docs/visuals/04-screens.png)
+
+顶部主视觉是 [`01-hero.png`](docs/visuals/01-hero.png)。这四张图用
+[`docs/visuals/src/`](docs/visuals/src/) 里的 HTML/CSS 源文件经 headless Chrome 渲染，
+尺寸与颜色设计 token 见 [`docs/visuals/README.md`](docs/visuals/README.md)。
 
 ## 1.0.0 的能力
 
@@ -196,7 +208,8 @@ $env:JAVA_HOME='<jdk17>'
 - `app/src/main/res/`：`values`（晨雾玻璃）、`values-television` + `drawable-television`（纸墨荧光槽位）、
   `values-night` + `drawable-night`（真实深色）、`layout`、`raw/lawstudy_chime.wav`。
 - `tools/make_chime.py`：内置铃声合成；`tools/make_import_fixtures.py`：CSV/XLSX 导入手工测试文件生成。
-- `screenshots/1.0.0/`：1.0.0 实际验证截图；`docs/VERIFICATION-1.0.0.md`：证据与命令。
+- `docs/visuals/`：四张 1.0.0 视觉图与 `src/` 排版源；`screenshots/1.0.0/`：原始实机验证截图；
+  `docs/VERIFICATION-1.0.0.md`：证据与命令。
 - `release/README.md`：本地签名说明（密钥与口令不随仓库发布）；`dist/`：最终 APK、SHA256SUMS；
   `dist/archive/0.2.0-demo/`：旧 Demo。
 

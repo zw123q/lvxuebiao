@@ -1,0 +1,42 @@
+/* Shared tokens for the 1.0.0 editorial visual set. Rendered with Chrome
+   (headless) at a fixed 1600px viewport. */
+:root {
+  --paper: #F6F1E5;
+  --paper-bright: #FBF8EF;
+  --ink: #14261E;
+  --ink-soft: #3B4B42;
+  --muted: #68786D;
+  --forest: #0F2118;
+  --forest-2: #1B3528;
+  --lime: #D9F36A;
+  --violet: #6D79FF;
+  --lavender: #C4C9FF;
+  --line-dark: rgba(20, 38, 30, 0.14);
+  --line-light: rgba(246, 241, 229, 0.2);
+  --serif: "Noto Serif SC", "STSong", "Songti SC", serif;
+  --sans: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: "Bahnschrift", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.canvas { position: relative; overflow: hidden; }
+.serif { font-family: var(--serif); }
+.sans { font-family: var(--sans); }
+.mono { font-family: var(--mono); }
+.eyebrow {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.phone {
+  position: absolute;
+  background: #0B1712;
+  padding: 9px;
+  border-radius: 44px;
+  box-shadow: 0 44px 90px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.phone img { display: block; width: 100%; border-radius: 36px; }

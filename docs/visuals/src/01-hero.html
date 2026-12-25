@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="visuals.css">
+<style>
+  html, body { background: var(--forest); }
+  .hero {
+    width: 1600px; height: 1000px; color: var(--paper);
+    background:
+      radial-gradient(850px 560px at 84% 26%, rgba(217, 243, 106, 0.18), transparent 66%),
+      radial-gradient(800px 650px at 62% 112%, rgba(109, 121, 255, 0.24), transparent 70%),
+      linear-gradient(135deg, #10231A 0%, #0D1E16 55%, #11261C 100%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(246,241,229,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(246,241,229,0.045) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: linear-gradient(110deg, transparent 22%, rgba(0,0,0,.95) 95%);
+  }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(217,243,106,.17); }
+  .ring.a { width: 760px; height: 760px; left: 840px; top: 108px; }
+  .ring.b { width: 520px; height: 520px; left: 967px; top: 235px; border-color: rgba(246,241,229,.11); }
+  .bigtime {
+    position: absolute; left: 680px; bottom: -66px; z-index: 0;
+    font-family: var(--serif); font-size: 320px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.06em; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(246,241,229,.085); white-space: nowrap;
+  }
+  .top {
+    position: absolute; left: 82px; right: 80px; top: 60px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .mark {
+    width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    background: var(--lime); color: var(--ink); font-family: var(--serif); font-size: 37px; font-weight: 800;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+  }
+  .brandname { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: .02em; }
+  .slash { color: rgba(246,241,229,.3); font-family: var(--mono); font-size: 20px; }
+  .brand-en { font-family: var(--mono); font-size: 18px; letter-spacing: .18em; color: rgba(246,241,229,.55); }
+  .edition {
+    border: 1px solid rgba(246,241,229,.24); border-radius: 999px; padding: 12px 24px 11px;
+    font-family: var(--mono); font-size: 18px; letter-spacing: .06em; color: rgba(246,241,229,.86);
+  }
+  .copy { position: absolute; left: 86px; top: 212px; width: 820px; z-index: 5; }
+  .copy .eyebrow { color: var(--lime); margin-bottom: 27px; }
+  h1 {
+    margin: 0; font-family: var(--serif); font-weight: 800; font-size: 118px; line-height: 1.14;
+    letter-spacing: -0.03em; color: var(--paper); white-space: nowrap;
+  }
+  h1 .markword {
+    display: inline-block; padding: 0 20px 9px 14px; margin-left: 4px; border-radius: 19px;
+    background: var(--lime); color: var(--ink); transform: rotate(-1.4deg); line-height: 1.04;
+  }
+  .lead { margin: 38px 0 0; font-family: var(--sans); font-size: 30px; line-height: 1.75; color: rgba(246,241,229,.82); }
+  .chips { display: flex; gap: 14px; margin-top: 40px; }
+  .chip {
+    border: 1px solid rgba(246,241,229,.25); border-radius: 999px; padding: 12px 25px 11px;
+    font-family: var(--sans); font-size: 20px; color: rgba(246,241,229,.9);
+  }
+  .chip b { color: var(--lime); font-weight: 700; margin-right: 9px; }
+  .meta {
+    position: absolute; left: 86px; bottom: 47px; z-index: 6;
+    display: flex; align-items: center; gap: 18px;
+    font-family: var(--mono); font-size: 18px; letter-spacing: .08em; color: rgba(246,241,229,.5);
+  }
+  .meta i { display: block; width: 42px; height: 1px; background: rgba(246,241,229,.26); }
+  .meta strong { color: rgba(246,241,229,.76); font-weight: 600; }
+  .p-left { left: 762px; top: 287px; width: 245px; transform: rotate(-7deg); opacity: .82; z-index: 1; }
+  .p-main { left: 1010px; top: 168px; width: 374px; z-index: 3; transform: rotate(.4deg); }
+  .p-right { left: 1278px; top: 290px; width: 238px; transform: rotate(7deg); opacity: .84; z-index: 2; }
+  .p-left img { border-radius: 29px; }
+  .p-right img { border-radius: 29px; }
+  .float-note {
+    position: absolute; left: 807px; bottom: 188px; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 15px 22px 14px; border-radius: 999px;
+    background: var(--paper); color: var(--ink);
+    box-shadow: 0 18px 35px rgba(0,0,0,.3);
+    font-family: var(--sans); font-size: 20px; font-weight: 700;
+    transform: rotate(-3deg);
+  }
+  .float-note .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--violet); }
+  .float-note em { color: var(--muted); font-style: normal; font-weight: 400; }
+  .accent-rule { position: absolute; left: 86px; top: 166px; width: 80px; height: 5px; border-radius: 99px; background: var(--lime); }
+</style>
+</head>
+<body>
+<div class="canvas hero">
+  <div class="grid"></div>
+  <div class="ring a"></div><div class="ring b"></div>
+  <div class="bigtime">07:50</div>
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">律</div>
+      <div class="brandname">律学表</div>
+      <div class="slash">/</div>
+      <div class="brand-en">LAW STUDY</div>
+    </div>
+    <div class="edition">ANDROID · v1.0.0</div>
+  </div>
+
+  <div class="copy">
+    <div class="accent-rule"></div>
+    <div class="eyebrow">A study schedule that shows up.</div>
+    <h1>把学习表，<br>排进<span class="markword">每一天</span>。</h1>
+    <p class="lead">粘贴计划，自动排好。<br>到点强提醒，完成有记录。</p>
+    <div class="chips">
+      <div class="chip"><b>●</b>本地离线</div>
+      <div class="chip"><b>●</b>无账号</div>
+      <div class="chip"><b>●</b>免费无广告</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <strong>ANDROID 8.0+</strong><i></i><strong>2.61 MB</strong><i></i><strong>NO NETWORK PERMISSION</strong>
+  </div>
+
+  <div class="phone p-left"><img src="../../../screenshots/1.0.0/12-paper-theme.png" alt=""></div>
+  <div class="phone p-right"><img src="../../../screenshots/1.0.0/13-system-dark-home.png" alt=""></div>
+  <div class="phone p-main"><img src="../../../screenshots/1.0.0/01-home-release.png" alt=""></div>
+  <div class="float-note"><span class="dot"></span>到点会弹<em> · 点一下就能完成</em></div>
+</div>
+</body>
+</html>
