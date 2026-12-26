@@ -1,4 +1,4 @@
-# 律学表 · Android 1.0.0 正式版
+# 律学表 · Android 1.0.1 正式版
 
 把学习计划粘贴进来，自动排成一张会响、会记住进度的学习表。  
 Kotlin + XML 原生 Android；**本地离线、无账号、免费无广告**，数据只保存在本机。
@@ -10,27 +10,44 @@ GitHub：[zw123q/lvxuebiao](https://github.com/zw123q/lvxuebiao) ·
 
 ## 直接安装
 
-- APK：[`dist/study-reminder-1.0.0-release.apk`](dist/study-reminder-1.0.0-release.apk)
-  - 大小：**2,610,699 字节**
-  - SHA-256：`AEFCDF6EDD6C752C0F6488D14EB37521FBFD83DAAB05B4EC4C8C9460A2A18B25`
-- 版本：`versionName = 1.0.0`，`versionCode = 10`，minSdk 26 / target & compileSdk 34
+- APK：[`dist/study-reminder-1.0.1-release.apk`](dist/study-reminder-1.0.1-release.apk)
+  - 大小：**2,614,683 字节**
+  - SHA-256：`A3E98349B02BEC9A26599CB228B1D57685F4B9A2804AC99D39BC52442EBEEF68`
+- 版本：`versionName = 1.0.1`，`versionCode = 11`，minSdk 26 / target & compileSdk 34
 - 正式签名：v2 签名通过；证书 `CN=LawStudy, OU=Local, O=LawStudy, L=Local, ST=Local, C=CN`
   - 证书 SHA-256：`0781c63330fea66dde110e027e1432f444e2bfbfa6eac4085c9d98fcfd85fe6e`
 - 已开启 R8 代码收缩 + 资源收缩（release 2.61 MB；debug 不用于分发）
 - 校验文件：[`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt)
 
 ```powershell
-adb install dist\study-reminder-1.0.0-release.apk
+adb install dist\study-reminder-1.0.1-release.apk
 ```
 
 也可以把 APK 发到手机后直接安装（系统会要求允许安装未知来源应用）。
 
-> **从 0.2.0-demo 升级前必读**：0.2.0-demo 是 debug 签名，1.0.0 是正式 release 签名，
-> Android 会因签名不同而拒绝覆盖安装。请先卸载旧 Demo，再安装 1.0.0；旧 Demo 的任务与设置**不会保留**
+> **从 0.2.0-demo 升级前必读**：0.2.0-demo 是 debug 签名，1.0.x 是正式 release 签名，
+> Android 会因签名不同而拒绝覆盖安装。请先卸载旧 Demo，再安装 1.0.1；旧 Demo 的任务与设置**不会保留**
 > （0.2.0-demo 还没有备份功能）。0.2.0-demo 的留档在 [`dist/archive/0.2.0-demo/`](dist/archive/0.2.0-demo/)。
 > 从 1.0.0 起，后续用同一正式密钥签名的更新可以覆盖安装。
 > 发布密钥与口令**不随公开仓库发布**，只保存在本机交付目录的 `release/`；请离线备份，
 > 丢失后将无法给 1.0.0 用户做同签名升级。签名说明见 [`release/README.md`](release/README.md)。
+
+## 1.0.1 修复（2026-12-27）
+
+1.0.1 只修两个用户反馈的问题，功能范围不变：
+
+- **主题切换串色**：修复在设置里换主题后，返回的下层页面没有重建（标题 / hero 还是玻璃、
+  任务区已经是纸墨）；也修复从纸墨切回玻璃后共享 Resources 仍停在 `-television` 槽位的问题。
+  现在每次 `onCreate` 都为玻璃 / 纸墨 / 跟随系统写回正确的 `uiMode`，`onResume` 若发现主题签名
+  （主题 + 完整 uiMode）变了就重建。玻璃↔纸墨双向、跟随系统深色/浅色都重新验证。
+  见 [`docs/FIXES-1.0.1.md`](docs/FIXES-1.0.1.md) 与 `screenshots/1.0.1/`。
+- **「桌面小组件」入口点了没反应**：1.0.0 只在系统报告支持一键固定时调用 `requestPinAppWidget`；
+  HyperOS 等桌面可能不弹确认框也没有反馈。现在点入口**一定**弹出「把下一项放上桌面」说明框，
+  写明手动添加路径（长按桌面空白处或双指捏合 → 添加小工具 / 小组件 → 律学表 · 下一项），
+  并在系统报告支持时再提供「尝试一键添加」。如果一键请求无确认框，会提示改走手动路径。
+
+1.0.0 APK 和验证记录保留在 [`dist/archive/1.0.0/`](dist/archive/1.0.0/) 与
+[`docs/VERIFICATION-1.0.0.md`](docs/VERIFICATION-1.0.0.md)。1.0.1 使用同一正式签名，可以直接覆盖安装 1.0.0。
 
 ## 视觉一览
 
@@ -44,7 +61,7 @@ adb install dist\study-reminder-1.0.0-release.apk
 [`docs/visuals/src/`](docs/visuals/src/) 里的 HTML/CSS 源文件经 headless Chrome 渲染，
 尺寸与颜色设计 token 见 [`docs/visuals/README.md`](docs/visuals/README.md)。
 
-## 1.0.0 的能力
+## 1.0 系列的能力
 
 ### 更可靠的提醒（P0）
 
@@ -121,11 +138,12 @@ adb install dist\study-reminder-1.0.0-release.apk
 
 - Gradle release 配置：`signingConfigs.release` 从 `release/keystore.properties` 读取；
   `isMinifyEnabled = true`、`isShrinkResources = true`；`proguard-rules.pro` 保留本应用的清单组件与
-  由 XML 反射实例化的自定义 View。release APK 与 debug 包同代码同版本 1.0.0，但签名不同。
+  由 XML 反射实例化的自定义 View。release APK 与 debug 包同代码同版本（当前 1.0.1），但签名不同。
 - 2026-12-25 的验证摘要：**37 个 JVM 单元测试全部通过**（0 failures / 0 errors）。
   - 新增 `StatsCalculatorTest`、`ImportTableTest`、Parser 错行带行号测试、`nextPrimary` 过滤完成状态测试。
   - 构建：`assembleDebug` / `assembleRelease` 成功；`apksigner verify --verbose` → v2 通过；
-    `aapt2 dump badging` → 包名 `com.example.studyreminder`、versionCode 10、versionName 1.0.0。
+    `aapt2 dump badging` → 包名 `com.example.studyreminder`、versionCode 10、versionName 1.0.0
+    （1.0.1 重新构建后为 versionCode 11 / versionName 1.0.1）。
   - LDPlayer 14（Android 14，XIAOMI 型号 2509FPN0BC）：品牌页正确识别小米/Redmi/POCO 并自动开全屏强提醒；
     真实闹钟 23:33:00.008 `fired user_my35bk7q START`，importance=4、actions=2、带 fullscreenIntent；
     点「已完成」后本地完成记录写入、通知取消；点「5 分钟后」后排到 23:41:43.270，到点再次 `fired`；
@@ -139,7 +157,8 @@ adb install dist\study-reminder-1.0.0-release.apk
   - 最终 release 还在 LDPlayer 做了全新安装 / 跳过教程 / 品牌页返回 / 设置 / 新建的可靠性页 / 统计 /
     计划库 / 品牌配置页的实际点开冒烟，无 `ClassNotFoundException` 或崩溃。
 
-详细证据和可复现命令见 [`docs/VERIFICATION-1.0.0.md`](docs/VERIFICATION-1.0.0.md)。
+1.0.0 的详细证据和可复现命令见 [`docs/VERIFICATION-1.0.0.md`](docs/VERIFICATION-1.0.0.md)；
+1.0.1 的根因、修复和回归验证见 [`docs/FIXES-1.0.1.md`](docs/FIXES-1.0.1.md)。
 
 ## 首次使用顺序
 
@@ -209,7 +228,7 @@ $env:JAVA_HOME='<jdk17>'
   `values-night` + `drawable-night`（真实深色）、`layout`、`raw/lawstudy_chime.wav`。
 - `tools/make_chime.py`：内置铃声合成；`tools/make_import_fixtures.py`：CSV/XLSX 导入手工测试文件生成。
 - `docs/visuals/`：四张 1.0.0 视觉图与 `src/` 排版源；`screenshots/1.0.0/`：原始实机验证截图；
-  `docs/VERIFICATION-1.0.0.md`：证据与命令。
+  `screenshots/1.0.1/`：1.0.1 修复回归截图；`docs/VERIFICATION-1.0.0.md` 与 `docs/FIXES-1.0.1.md`：证据、根因与命令。
 - `release/README.md`：本地签名说明（密钥与口令不随仓库发布）；`dist/`：最终 APK、SHA256SUMS；
   `dist/archive/0.2.0-demo/`：旧 Demo。
 

@@ -235,7 +235,7 @@
     <string name="pref_tutorial_desc">重新查看导入、铃声、后台守护与三次提醒</string>
     <string name="pref_tasks_section">学习任务</string>
     <string name="pref_tasks_count">%1$d 项 · 点按即可编辑时间与开关</string>
-    <string name="pref_footer">律学表 1.0 正式版 · 本地离线 · 无账号 · 无广告</string>
+    <string name="pref_footer">律学表 1.0.1 正式版 · 本地离线 · 无账号 · 无广告</string>
 
     <string name="tutorial_title">新手教程</string>
     <string name="tutorial_skip">跳过</string>
@@ -286,7 +286,7 @@
     <string name="action_snooze_5">5 分钟后</string>
 
     <string name="brand_setup_title">品牌自动配置</string>
-    <string name="version_label">正式版 1.0.0</string>
+    <string name="version_label">正式版 1.0.1</string>
     <string name="brand_setup_eyebrow">已识别你的设备</string>
     <string name="brand_setup_auto_title">已自动完成的应用内设置</string>
     <string name="brand_setup_auto_loading">正在按品牌应用默认设置…</string>
@@ -376,8 +376,15 @@
     <string name="reminder_log_open_brand">品牌自动配置</string>
     <string name="reminder_log_open_permissions">权限中心</string>
     <string name="pref_widget_title">桌面小组件</string>
-    <string name="pref_widget_desc">下一项 + 倒计时 + 一键完成；长按桌面也可以添加</string>
+    <string name="pref_widget_desc">下一项 + 倒计时 + 一键完成；点此查看添加方法</string>
     <string name="widget_pin_unsupported">当前桌面不支持一键添加。请长按桌面空白处 → 小组件 → 律学表。</string>
+    <string name="widget_pin_dialog_title">把「下一项」放上桌面</string>
+    <string name="widget_pin_dialog_message">桌面会显示下一项任务、实时倒计时；当天任务还能直接点「✓ 完成」。\n\n点「尝试一键添加」会请求系统桌面确认。\n\n如果没看到确认框（部分小米 / 红米 / HyperOS 桌面不支持一键添加），请手动添加：\n① 回到桌面，长按空白处或双指捏合\n② 选择「添加小工具」或「小组件」\n③ 找到「律学表 · 下一项」，拖到桌面。</string>
+    <string name="widget_pin_manual_message">当前桌面没有提供一键添加，请手动添加：\n\n① 回到桌面，长按空白处或双指捏合\n② 选择「添加小工具」或「小组件」\n③ 找到「律学表 · 下一项」，拖到桌面。\n\n桌面会显示下一项任务、实时倒计时和当天的「✓ 完成」按钮。</string>
+    <string name="widget_pin_try">尝试一键添加</string>
+    <string name="widget_pin_ok">知道了</string>
+    <string name="widget_pin_requested">已向系统桌面发出添加请求。若没有出现确认框：回桌面，长按空白处或双指捏合 → 添加小工具 → 律学表 · 下一项。</string>
+    <string name="widget_pin_failed">当前桌面没有接受一键添加。请回桌面，长按空白处或双指捏合 → 添加小工具 → 律学表 · 下一项。</string>
     <string name="task_title_hint">任务名称</string>
     <string name="menu_duplicate_task">复制这个任务</string>
     <string name="menu_delete_task">删除这个任务</string>

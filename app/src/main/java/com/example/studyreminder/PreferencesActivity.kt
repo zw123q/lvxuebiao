@@ -266,12 +266,28 @@ class PreferencesActivity : BaseActivity() {
 
     private fun requestWidgetPin() {
         val manager = AppWidgetManager.getInstance(this)
-        if (!manager.isRequestPinAppWidgetSupported) {
-            Toast.makeText(this, R.string.widget_pin_unsupported, Toast.LENGTH_LONG).show()
-            return
-        }
         val provider = ComponentName(this, NextTaskWidgetProvider::class.java)
-        manager.requestPinAppWidget(provider, null, null)
+        val canPin = manager.isRequestPinAppWidgetSupported
+        // HyperOS (and some other OEM launchers) may report pin support but
+        // ignore requestPinAppWidget without showing any UI. Always show the
+        // manual path first, then give the one-tap request a chance.
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.widget_pin_dialog_title)
+            .setMessage(if (canPin) R.string.widget_pin_dialog_message else R.string.widget_pin_manual_message)
+        if (canPin) {
+            dialog.setPositiveButton(R.string.widget_pin_try) { _, _ ->
+                val requested = runCatching { manager.requestPinAppWidget(provider, null, null) }
+                    .getOrDefault(false)
+                Toast.makeText(
+                    this,
+                    if (requested) R.string.widget_pin_requested else R.string.widget_pin_failed,
+                    Toast.LENGTH_LONG
+                ).show()
+            }.setNegativeButton(R.string.cancel, null)
+        } else {
+            dialog.setPositiveButton(R.string.widget_pin_ok, null)
+        }
+        dialog.show()
     }
 
     private fun applyRingtone(uri: Uri?, name: String) {
